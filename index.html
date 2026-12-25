@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Code car challenges</title>
+<meta name="claude:search" content="A shared challenge list for two people programming a mecanum-wheel Arduino robot car. It has a guide to wheel directions. Pick the parts the car has, open a challenge, mark it finished and save the result; a cartoon car moves along a tape track as challenges get done. Orange play-mat look with black tape and yellow accents. Also: robot car checklist, coding challenge tracker.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--mat:light-dark(#ff6b3d,#b93a14);--bg:light-dark(#fff,#1f1512);--ink:light-dark(#231815,#fbeee8);--soft:light-dark(#6a5750,#c9b2a8);--line:light-dark(#e6d9d3,#4a3831);--tint:light-dark(#fff1eb,#2e201b);--sun:#ffd23f;--tape:#231815}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Rubik,system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.in{max-width:1160px;margin:auto}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(34px,6vw,52px);line-height:1.05;font-weight:800}h2{font-size:clamp(26px,4vw,34px);line-height:1.1;font-weight:800}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;min-height:44px;padding:8px 16px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:500}
+button:disabled{opacity:.5;cursor:default}button[aria-pressed=true],.go{background:var(--sun);border-color:var(--sun);color:#231815}
+input,textarea{width:100%;min-height:44px;padding:9px 12px;border:2px solid var(--line);border-radius:12px;background:var(--bg)}
+:focus-visible{outline:3px solid light-dark(#1557c0,#9cc4ff);outline-offset:2px}.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style></head><body>
+
+<style>
+header{background:var(--mat);color:#231815}:root[data-theme=dark] header{color:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) header{color:#fff}}
+header p{font-size:18px;margin-top:8px;max-width:52ch}
+#track{display:block;width:100%;height:auto;margin-top:16px}#car{transition:transform .8s}
+.score{display:grid;grid-template-columns:repeat(2,max-content);gap:8px 48px;margin-top:12px}
+.score b{display:block;font-size:clamp(28px,5vw,44px);line-height:1.1;font-weight:800}
+</style>
+<header class="band"><div class="in">
+<h1>Code car challenges</h1>
+<p>For our OSOYOO mecanum car. Every challenge you finish moves it to the next stop on the track.</p>
+<svg id="track" viewBox="0 0 1000 370" role="img" aria-label="Tape track with a stop for each challenge and a toy car showing progress">
+<path d="M60 300C60 120 150 60 260 70S400 290 520 290 600 60 720 60 940 90 930 220 800 320 700 300" fill="none" stroke="#0003" stroke-width="54" stroke-linecap="round" transform="translate(5 9)"/>
+<path id="tape" d="M60 300C60 120 150 60 260 70S400 290 520 290 600 60 720 60 940 90 930 220 800 320 700 300" fill="none" stroke="#231815" stroke-width="46" stroke-linecap="round"/>
+<g id="stops"></g>
+<g transform="translate(700 212)"><path d="M0 0h10v64H0z" fill="#fff"/><path d="M0 0h-62v38H0z" fill="#fff"/><path d="M-62 0h15.500v19h-15.500zM-31 0h15.500v19H-31zM-46.500 19H-31v19h-15.500zM-15.500 19H0v19h-15.500z" fill="#231815"/></g>
+<g id="car"><g>
+<rect x="-46" y="-28" width="100" height="66" rx="16" fill="#0004"/>
+<g fill="#ffd23f" stroke="#231815" stroke-width="4"><rect x="-40" y="-42" width="30" height="17" rx="6"/><rect x="14" y="-42" width="30" height="17" rx="6"/><rect x="-40" y="25" width="30" height="17" rx="6"/><rect x="14" y="25" width="30" height="17" rx="6"/><path d="M-37 -40l11 13M-26 -40l11 13" stroke-width="4"/><path d="M17 -27l11 -13M28 -27l11 -13" stroke-width="4"/><path d="M-37 40l11 -13M-26 40l11 -13" stroke-width="4"/><path d="M17 27l11 13M28 27l11 13" stroke-width="4"/></g>
+<rect x="-50" y="-30" width="104" height="60" rx="16" fill="#fff" stroke="#231815" stroke-width="4"/>
+<path d="M-48 8H52v6a14 14 0 0 1-14 14h-72a14 14 0 0 1-14-14z" fill="#e3dcd8"/>
+<rect x="-30" y="-17" width="42" height="34" rx="5" fill="#1b8a78"/><rect x="-19" y="-9" width="19" height="18" rx="2" fill="#231815"/>
+<path d="M-25-13h32M-25 13h32" stroke="#ffd23f" stroke-width="3" stroke-dasharray="3 3"/>
+<circle cx="40" cy="-14" r="9" fill="#231815"/><circle cx="40" cy="14" r="9" fill="#231815"/><circle cx="42" cy="-16" r="3" fill="#fff"/><circle cx="42" cy="12" r="3" fill="#fff"/>
+</g></g></svg>
+<div class="score"><div><b id="n-all">0</b>finished</div><div><b id="n-left">0</b>to go</div></div>
+</div></header>
+
+<style>
+#msg{color:var(--soft);margin-top:12px}.parts h2{margin-bottom:4px}.parts .row{margin-top:14px}
+</style>
+<section class="band parts" style="background:var(--tint)"><div class="in">
+<h2>What does our car have?</h2><p>Turn off anything you haven't hooked up yet, and its challenges are hidden until you turn it back on.</p>
+<div class="row" id="parts"></div><p id="msg" role="status">Loading saved progress…</p>
+</div></section>
+
+<style>
+.lvl{margin-bottom:44px}.lvl>p{color:var(--soft);margin:4px 0 14px}
+.list{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));align-items:start}
+article{border:2px solid var(--line);border-radius:18px;padding:18px;display:grid;gap:10px}
+article.done{background:var(--tint);border-color:var(--mat)}article.pick{outline:5px solid var(--sun)}
+h3{font-size:20px;line-height:1.2}.pass{font-weight:500}.pass span,label{display:block;color:var(--soft);font-size:14px;font-weight:400}
+summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font-weight:500;text-decoration:underline}
+.who button{flex:1;padding-inline:6px}.res{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+</style>
+<style>.moves{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;margin-top:18px}.moves div{text-align:center;font-weight:500}.moves svg{display:block;width:100%;max-width:170px;margin:auto}</style>
+<section class="band" style="padding-bottom:0"><div class="in"><h2>How the wheels make each move</h2><p>Seen from above, front at the top. An arrow is a wheel driving forward or backward, a dot is a wheel that's off.</p><div class="moves" id="moves"></div></div></section>
+<main class="band"><div class="in">
+<div class="row" style="margin-bottom:32px"><button class="go" id="pick">Pick one for us</button><button id="todo" aria-pressed="false">Hide finished</button></div>
+<div id="levels"></div>
+</div></main>
+
+
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const PARTS={line:'Line tracking sensor',dist:'Ultrasonic sensor on servo',ir:'Two IR distance sensors',light:'Front LEDs'};
+const LEVELS=[['Warm-up laps','Just the motors and some timing.'],['Only mecanum can','Sideways, diagonal and spinning moves a normal car can\'t do.'],['Give it senses','The car reacts to the room.'],['Make it smooth','Tuning, feedback and measurement.'],['Beat our best','Save your result as a team, then come back and top it.']];
+// id, level, needs, title, goal, passes when, hint
+const BASE=[
+['meter',0,'','One meter, exactly','Drive forward one meter and stop.','Three runs in a row land within 5 cm of the mark.','Time a long run first and work out the speed. The battery level will change it.'],
+['clock',0,'','Right on time','Cover two meters in exactly 10 seconds.','Two runs in a row finish between 9.5 and 10.5 seconds and stop within 10 cm of the mark.','Work out the speed you need first, then find the power setting that gives it. If that is too slow to be steady, drive in short bursts.'],
+['square',0,'','Come home square','Drive a square with 50 cm sides and finish where you started.','The car stops within 10 cm of its start.','Put "side plus turn" in one function and call it four times.'],
+['eight',0,'','Figure eight','Drive a figure eight around two cups set 80 cm apart.','Two full loops with no cups touched.','Run both wheels forward at different speeds, then swap them.'],
+['lights',0,'light','Blinkers and brakes','Blink the front LED on the side you are moving toward, and light both when you stop.','Someone watching can call each move before it happens.','The kit wires the LEDs straight to power, so they are always on. To code them, move each red wire to a free digital pin, after checking an LED draws under 20 mA.'],
+['power',3,'','Speed versus power','Time a one meter run at five motor power settings, forward and strafing, and plot both.','Use the plot to predict a sixth setting within 10%.','Find the lowest power that moves the car at all. Nothing below it is usable, so your drive function should skip over it.'],
+['crab',1,'','Crab walk','Strafe one meter to the right, then one meter back to the left.','The car ends within 10 cm of its start and still faces the same way.','Rollers slip, so sideways travel is slower than forward at the same power. Time it separately.'],
+['park',1,'','Parallel park, sideways','Pull up beside a gap between two boxes and slide straight in.','Fully in a gap only 10 cm longer than the car, without touching a box.','Line up first, then strafe. If the nose swings, trim the power of single wheels.'],
+['facing',1,'','Square without turning','Drive a 50 cm square while the front always points at the same wall.','Finishes within 10 cm of the start, never having turned.','Forward, right, backward, left. Two of those are strafes, so they need their own timing.'],
+['diamond',1,'','Diamond','Drive a diamond using only diagonal moves.','Four diagonal sides that end within 15 cm of the start.','A diagonal uses just two wheels at opposite corners. The other two stay off.'],
+['spin',1,'','Spin on a dime','Spin three full turns in place.','The car ends within 10 cm of where it started and faces almost the same way.','Mark the center of the car on the floor with tape. If it drifts, one wheel is stronger than the rest, so trim its power.'],
+['slalom',1,'','Cup slalom','Weave through five cups set 60 cm apart in a line, strafing left and right while the car always faces forward.','One full pass with no cups touched.','Start with stop-and-slide moves. Then blend forward and sideways into diagonals to make it smooth.'],
+['orbit',1,'dist','Orbit the cup','Circle a cup while the front always faces it.','One full orbit with the cup 15 to 30 cm away the whole time.','Strafe and spin at once. Use the ultrasonic reading to nudge the car in or out.'],
+['wall',2,'dist','Stop before the wall','Drive at a wall and stop 10 cm away.','Five stops in a row between 8 and 12 cm.','Take the median of a few readings to throw out bad ones.'],
+['follow',2,'dist','Follow the leader','Follow a person walking in a straight line and hold the gap.','Three meters while keeping about 20 cm back.','Make speed depend on how far you are from the target gap.'],
+['shy',2,'dist','Shy car','Sit still until someone gets close, then back away to a safe distance.','It keeps at least 30 cm away for one minute while you walk toward it.','Use two distances, one to start moving and a larger one to stop, so it does not twitch at the edge. It cannot see behind itself, so give it room.'],
+['guard',2,'dist','Guard dog','Sweep the servo to watch the room. When something new appears, turn toward it, charge and stop short.','It catches three out of three intruders and stops at least 15 cm away each time.','Save a distance for each angle while the room is empty, then look for a reading that is much shorter than the saved one.'],
+['roomba',2,'dist','Room explorer','Wander a room and dodge whatever is in the way by sliding around it.','Two minutes with no hits and no rescue.','Stop, look left and right with the servo, then strafe toward the more open side.'],
+['eyes',2,'line','Name the five eyes','Print all the line sensor readings and work out which pin belongs to which eye.','You can cover any eye and the screen names the right one.','The manual gives two different pin lists, so trust your own test. Try analogRead on A0 to A5 and slide tape under one eye at a time.'],
+['tape',2,'line','Follow the tape','Follow a loop of dark tape on a light floor.','Three laps without leaving the line.','The manual wants a track 20 to 30 mm wide with no sharp turns. One strip of ordinary electrical tape may be a little narrow.'],
+['count',2,'line','Count the crossings','Drive across a row of tape strips and stop on the fourth.','It stops on the fourth strip three times in a row, even when you change the spacing.','Count only when the reading changes from floor to tape. Otherwise one strip gets counted many times.'],
+['hand',2,'ir','Chase my hand','Use the two IR sensors to follow a hand forward, left and right.','Your hand leads the car through a full loop.','Each IR sensor only says something is near or nothing is. Set the range with its small dial. Try sliding toward the hand in place of turning.'],
+['map',3,'dist','Servo radar','Sweep the servo, log distance against angle over USB or Bluetooth, and plot the points.','You can recognize the walls and one box in the plot.','Wait for the servo to settle before each reading. x = d cos(angle), y = d sin(angle).'],
+['maze',3,'dist','Cardboard maze','Find the way out of a maze with at least four turns, without ever turning the car.','Out in under two minutes with no help.','The servo looks to the front and sides, and strafing takes the corners. Keep track of which way you came from.'],
+['pid',3,'line','Line follower with PID','Turn the line sensor pattern into a position error, then steer with P, then PD, and add I only if it needs it.','A lap at least 25% faster than your basic follower.','The five eyes sit on analog pins, so see if yours give a range of values. Weight the eyes -2 to 2 from left to right and take the weighted average as the error. Remember the last error for when the line is lost.'],
+['moonwalk',3,'','Moonwalk','Travel in a straight line across the floor while the car slowly spins.','Two meters with at least one full spin, ending within 20 cm of a straight tape line.','Time a few full spins to get the turn rate, then estimate the angle a from the clock. Forward = v cos(a), right = -v sin(a), plus a steady clockwise spin s. Front left = f + r + s, front right = f - r - s, rear left = f - r + s, rear right = f + r - s.'],
+['mines',3,'dist','Minefield','Scatter ten paper cups across the floor, then have the car cross three meters to the other side.','Two crossings in a row with no cup touched, with the cups moved in between.','Leave gaps at least 20 cm wider than the car. Stop, sweep the servo, and strafe to line up with the widest gap before moving forward. Cups are narrow and round, so take short steps and scan often.'],
+['sprint',4,'line','Fastest lap','Get around the tape track as fast as you can.','Three clean laps, with the best time saved. Then beat it.','Save each speed setting with its lap time so you know what helped.'],
+['sumo',4,'line','Can sumo','Push six empty cans out of a tape ring and keep the car inside.','All six cans are out. Save the time, then beat it.','A sweep pattern may beat searching for each can.'],
+['deliver',4,'','Snack delivery','Carry a snack from the kitchen to the couch.','It arrives upright. Save the time, then beat it.','Ramp the speed up and down so the snack stays put.']
+].map(([id,lvl,need,title,goal,pass,hint])=>({id,lvl,need,title,goal,pass,hint}));
+// Outside Claude (for example on GitHub Pages) progress is kept in this browser's localStorage.
+const local=!window.claude,KEY='code-car-v1';
+const localDb=()=>{let d={};try{d=JSON.parse(localStorage.getItem(KEY))||{}}catch{}
+ const snap=k=>({id:k.split('/').pop(),exists:k in d,data:()=>d[k]});
+ return{collection:c=>({onSnapshot:f=>f({docs:Object.keys(d).filter(k=>k.startsWith(c+'/')).map(snap)})}),
+  doc:k=>({set:async v=>{const n={...d,[k]:v};localStorage.setItem(KEY,JSON.stringify(n));d=n},onSnapshot:f=>f(snap(k))})}};
+let db=null,runs={},off={},hide=false,dirty={},live=false;
+const say=t=>$('msg').textContent=t,all=()=>BASE,shown=()=>all().filter(c=>!c.need||!off[c.need]);
+const save=async f=>{try{await f();say(local?'Saved in this browser.':'Saved. You both see the same progress.');return true}catch(e){say(local?'That didn\'t save. This browser may be blocking storage.':'That didn\'t save. Check that you have edit access, then try again.');return false}};
+
+// wheel order: front left, front right, rear left, rear right
+$('moves').innerHTML=[['Forward',1,1,1,1,'M80 98V62'],['Slide right',1,-1,-1,1,'M62 80H98'],['Slide left',-1,1,1,-1,'M98 80H62'],['Diagonal right',1,0,0,1,'M66 94L94 66'],['Spin right',1,-1,1,-1,'M62 86A19 19 0 1 1 96 90']].map(([t,...m])=>`<div><svg viewBox="0 0 160 160" role="img" aria-label="${t}"><defs><marker id="ah" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="3.2" markerHeight="3.2" orient="auto"><path d="M0 0L6 3L0 6z" fill="var(--mat)"/></marker></defs><rect x="46" y="22" width="68" height="116" rx="14" fill="var(--tint)" stroke="var(--line)" stroke-width="3"/>${[[14,22],[118,22],[14,90],[118,90]].map(([x,y],i)=>`<rect x="${x}" y="${y}" width="28" height="48" rx="8" fill="#ffd23f"/>${m[i]?`<path d="M${x+14} ${y+38}V${y+10}m-7 8l7-8l7 8" ${m[i]<0?`transform="rotate(180 ${x+14} ${y+24})"`:''} fill="none" stroke="#231815" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>`:`<circle cx="${x+14}" cy="${y+24}" r="5" fill="#231815"/>`}`).join('')}<path d="${m[4]}" fill="none" stroke="var(--mat)" stroke-width="7" marker-end="url(#ah)"/></svg>${t}</div>`).join('');
+$('parts').innerHTML=Object.entries(PARTS).map(([k,v])=>`<button data-part="${k}" aria-pressed="true">${v}</button>`).join('');
+$('levels').innerHTML=LEVELS.map(([t,d],i)=>`<section class="lvl" id="lvl${i}"><h2>${t}</h2><p>${d}</p><div class="list"></div></section>`).join('');
+const card=c=>{const a=document.createElement('article');a.id='c-'+c.id;a.dataset.id=c.id;
+a.innerHTML=`<h3>${esc(c.title)}</h3><p>${esc(c.goal)}</p>${c.pass?`<p class="pass"><span>It counts when</span>${esc(c.pass)}</p>`:''}${c.hint?`<details><summary>Show a hint</summary>${esc(c.hint)}</details>`:''}
+<div class="row who"><button data-who aria-pressed="false">Mark finished</button></div>
+<div><label for="r-${esc(c.id)}">Best result or notes</label><div class="res"><input id="r-${esc(c.id)}" maxlength="300"><button data-note>Save</button></div></div>`;
+return a};
+const draw=()=>{
+ for(const c of all())if(!$('c-'+c.id))document.querySelector(`#lvl${c.lvl} .list`).append(card(c));
+ document.querySelectorAll('article').forEach(a=>{if(!all().some(c=>c.id===a.dataset.id))a.remove()});
+ const vis=shown(),ids=new Set(vis.map(c=>c.id)),n={all:0};
+ for(const c of all()){const a=$('c-'+c.id),r=runs[c.id]||{},f=$('r-'+c.id);
+  a.classList.toggle('done',!!r.by);a.hidden=!ids.has(c.id)||(hide&&!!r.by);a.style.display=a.hidden?'none':'';
+  a.querySelectorAll('button').forEach(b=>{b.disabled=!live;if('who' in b.dataset){b.setAttribute('aria-pressed',!!r.by);b.textContent=r.by?'Finished':'Mark finished'}});
+  if(!(f.id in dirty)&&f.value!==(r.note||''))f.value=r.note||'';
+  if(r.by&&ids.has(c.id))n.all++}
+ $('n-all').textContent=n.all;$('n-left').textContent=vis.length-n.all;
+ LEVELS.forEach((_,i)=>$('lvl'+i).style.display=[...$('lvl'+i).querySelectorAll('article')].some(a=>!a.hidden)?'':'none');
+ document.querySelectorAll('[data-part]').forEach(b=>{b.disabled=!live;b.setAttribute('aria-pressed',!off[b.dataset.part])});
+ const p=$('tape'),L=p.getTotalLength(),N=vis.length||1,at=i=>p.getPointAtLength(L*(.05+.95*i/N));
+ $('stops').innerHTML=vis.map((_,i)=>{const q=at(i+1);return`<circle cx="${q.x}" cy="${q.y}" r="9" fill="${i<n.all?'#ffd23f':'#fff'}"/>`}).join('');
+ const s=L*(.05+.95*n.all/N),q=p.getPointAtLength(s),u=p.getPointAtLength(Math.max(0,s-3)),v=p.getPointAtLength(Math.min(L,s+3));
+ $('car').setAttribute('transform',`translate(${q.x} ${q.y}) rotate(${Math.atan2(v.y-u.y,v.x-u.x)*180/Math.PI})`);
+};
+const put=(id,ch)=>{const r={by:'',note:'',...runs[id],...ch,at:Date.now()};return save(()=>db.doc('runs/'+id).set(r)).then(ok=>{if(ok){runs[id]=r;draw()}return ok})};
+document.addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ const id=b.closest('article')?.dataset.id;
+ if(b.id==='todo'){hide=!hide;b.setAttribute('aria-pressed',hide);return draw()}
+ if(b.id==='pick'){const o=shown().filter(c=>!runs[c.id]?.by);document.querySelectorAll('.pick').forEach(x=>x.classList.remove('pick'));if(!o.length){b.textContent='All finished!';return}b.textContent='Pick one for us';
+  const a=$('c-'+o[Math.floor(Math.random()*o.length)].id);a.classList.add('pick');return a.scrollIntoView({block:'center',behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'})}
+ if(!live)return;b.disabled=true;
+ if(b.dataset.part){const o={...off,[b.dataset.part]:!off[b.dataset.part]};if(await save(()=>db.doc('setup/car').set({off:o})))off=o}
+ else if('who' in b.dataset)await put(id,{by:runs[id]?.by?'':'Together'});
+ else if('note' in b.dataset){const f=$('r-'+id),v=f.value;if(await put(id,{note:v})&&f.value===v)delete dirty[f.id]}
+ draw()});
+document.addEventListener('input',e=>{if(e.target.id)dirty[e.target.id]=e.target.value});
+const hot=window.claude?.hot;hot?.snapshot?.(()=>({dirty,hide}));
+const start=d=>{if(d?.dirty){dirty={...d.dirty};hide=!!d.hide;$('todo').setAttribute('aria-pressed',hide)}draw();for(const i in dirty)if($(i))$(i).value=dirty[i]};
+hot?.ready?hot.ready(start):start(hot?.data);
+draw();
+(async()=>{
+ const no='Progress can\'t load here. Open the page while signed in to Claude to save results.',t=setTimeout(()=>live||say(no),10000);
+ try{db=local?localDb():await window.claude.use('db')}catch{}
+ if(!db){clearTimeout(t);return say(no)}
+ const got=new Set(),ok=k=>{got.add(k);if(got.size===2&&!live){live=true;clearTimeout(t);say(local?'Progress is saved in this browser.':'Progress is shared between everyone with access.')}draw();for(const i in dirty)if($(i)&&$(i).value!==dirty[i])$(i).value=dirty[i]},bad=()=>{if(!live)say(no)};
+ db.collection('runs').onSnapshot(s=>{runs=Object.fromEntries(s.docs.map(x=>[x.id,x.data()]));ok('r')},bad);
+ db.doc('setup/car').onSnapshot(s=>{off=s.exists?{...s.data().off}:{};ok('s')},bad);
+})();
+}
+</script></body></html>
